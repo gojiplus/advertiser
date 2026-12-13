@@ -1,0 +1,39 @@
+name: Bluesky cleanup
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: Bluesky account
+        type: choice
+        options:
+          - soodoku.bsky.social
+          - sudasia.bsky.social
+        default: soodoku.bsky.social
+      apply:
+        description: Paste the reviewed SHA256 to delete, or leave blank to preview
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: bluesky-cleanup-${{ inputs.account }}
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked --python 3.13
+      - run: uv run --no-sync pytest -q tests/test_cleanup_bsky.py
+      - name: Run cleanup
+        env:
+          ACCOUNT: ${{ inputs.account }}
+          APPLY: ${{ inputs.apply }}
+          BSKY_PASSWORD: ${{ inputs.apply != '' && secrets[inputs.account == 'sudasia.bsky.social' && 'SUDASIA_BSKY_PASSWORD' || 'BSKY_PASSWORD'] || '' }}
+        run: |
+          args=(--account "$ACCOUNT" --days 60 --kinds posts reposts)
+          if [[ -n "$APPLY" ]]; then args+=(--apply "$APPLY"); fi
+          uv run --no-sync python -m scripts.cleanup_bsky "${args[@]}"

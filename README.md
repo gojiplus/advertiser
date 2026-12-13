@@ -260,3 +260,7 @@ make ci-docker
 `ci-docker` runs the Python checks in the standard `python:3.14-slim` image.
 `make check` also lints the GitHub workflows with actionlint. Dependency and
 action updates are managed by Dependabot.
+
+## Bluesky cleanup
+
+The manual **Bluesky cleanup** workflow previews posts (including replies and quotes) and reposts older than 60 days on the selected account (soodoku.bsky.social or sudasia.bsky.social). It preserves the pinned post and likes. The cutoff is midnight UTC so the preview is stable throughout the day. Public output shows the account, cutoff, counts, fingerprint, and batch progress. To permanently delete the reviewed set, run the workflow again with its fingerprint. An account change during deletion stops the run. Preview the remaining records before retrying.
