@@ -1,6 +1,6 @@
 <img src="advertiser_logo.png" alt="Advertiser logo" width="40" height="40" />
 
-# Advertiser
+# Advertiser: post your papers and repositories to Bluesky on a schedule
 
 Advertiser is a reusable GitHub Action for posting research papers with exhibits
 and public repositories to Bluesky. You supply configuration, reviewed copy,
