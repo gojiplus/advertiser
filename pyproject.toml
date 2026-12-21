@@ -1,7 +1,7 @@
 [project]
 name = "advertiser"
 version = "0.1.0"
-description = "Daily Bluesky posts for research papers and public software"
+description = "GitHub Action that posts one of your papers or repositories to Bluesky on a schedule"
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Gaurav Sood" }]
