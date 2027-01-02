@@ -239,7 +239,7 @@ uv run python -m scripts.post_paper_to_bsky --dry-run --handle YOUR_HANDLE \
 
 This automation app follows [py-canon's toolchain](https://github.com/gojiplus/py-canon/blob/main/STANDARD.md):
 `pyproject.toml`, a committed `uv.lock`, Ruff, Pyright, and strict pytest checks.
-CI tests Python 3.12 and 3.14 with frozen dependencies, plus a composite-action
+CI tests Python 3.14 with frozen dependencies, plus a composite-action
 preview with a separate consumer checkout and synthetic catalog. The app is not a
 distributable package, so it uses a local reusable CI workflow instead of
 py-canon's package workflow, which always builds a wheel. Package publishing,
